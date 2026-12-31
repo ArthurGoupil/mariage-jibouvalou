@@ -1,0 +1,4 @@
+{
+  "projects": { "default": "goupil-apps" },
+  "targets": { "goupil-apps": { "hosting": { "mariage": ["mariage-jibouvalou"] } } }
+}

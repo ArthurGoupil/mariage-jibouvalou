@@ -29,10 +29,10 @@ Sans `rsvpEndpoint`, le formulaire fonctionne en mode démo (rien n’est envoy�
 Export Excel : Fichier → Télécharger → .xlsx.
 
 ## Déployer
+Hébergement : Firebase Hosting, projet GCP `goupil-apps`, site `mariage-jibouvalou` → https://mariage-jibouvalou.web.app
+
 ```
 npm i -g firebase-tools && firebase login
-firebase use goupil-apps
-firebase hosting:sites:create mariage-jibouvalou    # une fois
-firebase target:apply hosting mariage mariage-jibouvalou
 firebase deploy --only hosting
 ```
+Le site cible est défini dans `.firebaserc` (`mariage-jibouvalou`). Alerte de budget : 2 €/mois sur le projet (console Facturation).
