@@ -107,7 +107,18 @@
     $('#lodging-needs').hidden = radio('lodging') !== 'Oui';
     $('#child-menu').hidden = !(parseInt(form.children.value, 10) > 0);
   }
-  form.addEventListener('change', toggleDetails);
+  form.addEventListener('change', function (e) {
+    var wasHidden = $('#details').hidden;
+    toggleDetails();
+    if (e.target.name === 'present' && e.target.value === 'Oui' && wasHidden) {
+      // let the new fields render, then bring them under the fixed bar
+      requestAnimationFrame(function () {
+        var first = $('#details fieldset');
+        var top = first.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 24;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      });
+    }
+  });
   form.addEventListener('input', function (e) { if (e.target.name === 'children') toggleDetails(); });
   toggleDetails();
 
